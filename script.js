@@ -1,51 +1,33 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const title = document.querySelector("h1");
-  const nav = document.querySelector("nav");
-  const header = document.querySelector("header");
-  const h2List = document.querySelectorAll("h2");
+// ====== Fitur 1: Ubah Warna Tema (Dark/Light Mode) ======
 
-  title.textContent = "Belajar Javascript Dasar";
+const themeBtn = document.getElementById("themeBtn");
+let darkMode = false;
 
-  title.addEventListener("click", () => {
-    nav.classList.toggle("show-nav");
-  });
+themeBtn.addEventListener("click", function () {
+    darkMode = !darkMode;
 
-  header.addEventListener("mouseover", () => {
-    header.style.backgroundColor = "#ff00bfff";
-  });
-  header.addEventListener("mouseout", () => {
-    header.style.backgroundColor = "";
-  });
-
-  let fontToggled = false;
-
-  document.addEventListener("keydown", (event) => {
-
-    if (event.key === "f") {
-      fontToggled = !fontToggled;
-      h2List.forEach(h2 => {
-        h2.style.fontSize = fontToggled ? "30px" : "";
-      });
+    if (darkMode) {
+        document.body.style.backgroundColor = "#222";
+        document.body.style.color = "white";
+        console.log("Dark Mode diaktifkan");
+    } else {
+        document.body.style.backgroundColor = "white";
+        document.body.style.color = "black";
+        console.log("Light Mode diaktifkan");
     }
-
-    if (event.key === "d") {
-      document.body.classList.toggle("dark-mode");
-      if (document.body.classList.contains("dark-mode")) {
-        document.body.style.background = "";
-      }
-    }
-  });
-
-window.addEventListener("scroll", () => {
-  if (document.body.classList.contains("dark-mode")) return;
-
-  if (window.scrollY > 200) {
-    document.body.style.background =
-      "linear-gradient(135deg, #fa38f0ff, #db28bdff, #9c588bff)";
-  } else {
-    document.body.style.background = ""; 
-  }
 });
 
+// ====== Fitur 2: Sapaan Pengunjung ======
 
+const greetBtn = document.getElementById("greetBtn");
+
+greetBtn.addEventListener("click", function () {
+    console.log("Tombol 'Sapa Saya' diklik");
+
+    let nama = prompt("Nurhana");
+    if (nama) {
+        document.getElementById("greeting").innerText = "Halo, " + Nurhana + "!";
+    } else {
+        document.getElementById("greeting").innerText = "Halo, Pengunjung!";
+    }
 });
